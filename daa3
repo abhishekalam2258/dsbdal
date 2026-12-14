@@ -1,0 +1,19 @@
+
+n = int(input("Enter number of items: "))
+w = list(map(int, input("Enter weights: ").split()))
+p = list(map(int, input("Enter profits: ").split()))
+cap = int(input("Enter knapsack capacity: "))
+
+items = sorted(zip(w, p), key=lambda x: x[1]/x[0], reverse=True)
+
+profit = 0
+
+for wt, val in items:
+    if cap >= wt:
+        profit += val
+        cap -= wt
+    else:
+        profit += val * cap / wt
+        break
+
+print("Maximum profit:", profit)
